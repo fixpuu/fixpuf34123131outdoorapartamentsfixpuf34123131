@@ -220,7 +220,21 @@ const CURATED_GALLERIES = {
     "IMG_0167.HEIC"
   ],
   "studio-33": [
-    "001.jpg"
+    "1.jpeg",
+    "2.jpg",
+    "3.jpg",
+    "4.jpg",
+    "5.jpg",
+    "6.jpg",
+    "7.jpg",
+    "8.jpg",
+    "9.jpg",
+    "10.jpg",
+    "11.jpg",
+    "12.jpg",
+    "13.jpg",
+    "14.jpg",
+    "15.jpg"
   ],
   "white-relax": [
     "principale.heic",
@@ -293,14 +307,31 @@ const runWithConcurrency = async (items, concurrency, workerFn) => {
 };
 
 const main = async () => {
+  const targetFilter = process.argv[2] ? toSlug(process.argv[2]) : null;
   const groups = fs.readdirSync(sourceRoot, { withFileTypes: true })
     .filter((entry) => entry.isDirectory() && entry.name !== "PILA 1400")
     .sort((a, b) => a.name.localeCompare(b.name, "it"));
-  const manifest = {};
+  let manifest = {};
+
+  if (targetFilter && fs.existsSync(manifestPath)) {
+    try {
+      const existingContent = fs.readFileSync(manifestPath, "utf8");
+      const match = existingContent.match(/export const PHOTO_GALLERIES = (\{[\s\S]*?\});/);
+      if (match) {
+        manifest = JSON.parse(match[1]);
+      }
+    } catch (e) {
+      console.warn("Could not parse existing manifest, generating complete manifest.");
+    }
+  }
+
   const tasks = [];
 
   for (const group of groups) {
     const apartmentSlug = toSlug(group.name);
+    if (targetFilter && apartmentSlug !== targetFilter) {
+      continue;
+    }
     const groupDir = path.join(sourceRoot, group.name);
     const destDir = path.join(outputRoot, apartmentSlug);
 

@@ -191,7 +191,21 @@ export const PHOTO_GALLERIES = {
     "/images/apartments/ski-and-sky/009.jpg"
   ],
   "studio-33": [
-    "/images/apartments/studio-33/001.jpg"
+    "/images/apartments/studio-33/001.jpg",
+    "/images/apartments/studio-33/002.jpg",
+    "/images/apartments/studio-33/003.jpg",
+    "/images/apartments/studio-33/004.jpg",
+    "/images/apartments/studio-33/005.jpg",
+    "/images/apartments/studio-33/006.jpg",
+    "/images/apartments/studio-33/007.jpg",
+    "/images/apartments/studio-33/008.jpg",
+    "/images/apartments/studio-33/009.jpg",
+    "/images/apartments/studio-33/010.jpg",
+    "/images/apartments/studio-33/011.jpg",
+    "/images/apartments/studio-33/012.jpg",
+    "/images/apartments/studio-33/013.jpg",
+    "/images/apartments/studio-33/014.jpg",
+    "/images/apartments/studio-33/015.jpg"
   ],
   "white-relax": [
     "/images/apartments/white-relax/001.jpg",

@@ -1,6 +1,6 @@
 export default {
     id: "studio-33",
-    name: "Studio 33",
+    name: "Alpine Nest 33",
     location: "Fraz. Pila, 11020 Gressan (AO)",
     address: "Fraz. Pila, 11020 Gressan (AO)",
     short_location: "Pila, Valle d'Aosta",
